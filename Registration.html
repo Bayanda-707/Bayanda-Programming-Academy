@@ -1,0 +1,1007 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration - Bayanda Programming Academy</title>
+
+    <style>
+        :root {
+            --navy: #071a36;
+            --blue: #1689d9;
+            --sky: #8bd0ff;
+            --white: #ffffff;
+            --light: #f3f8fd;
+            --gold: #d9ad52;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--navy);
+            color: var(--navy);
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 850px;
+            margin: 0 auto 20px;
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+                nav a:hover {
+                    color: var(--sky);
+                }
+
+        .header {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .badge {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--sky);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+            .section h2 {
+                font-size: 19px;
+                color: var(--navy);
+                padding: 12px;
+                background: var(--light);
+                border-left: 5px solid var(--gold);
+                margin-bottom: 20px;
+            }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc9d6;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            outline: none;
+        }
+
+            input:focus, select:focus {
+                border: 2px solid var(--sky);
+            }
+
+            input:disabled {
+                background: #eeeeee;
+                cursor: not-allowed;
+            }
+
+            input[readonly] {
+                background: #edf3f8;
+            }
+
+        .radio-group {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+            .radio-group label {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                font-weight: normal;
+                cursor: pointer;
+            }
+
+            .radio-group input {
+                width: auto;
+            }
+
+        .policy-box, .info-box {
+            padding: 15px;
+            background: #eaf5fc;
+            border-left: 4px solid var(--sky);
+            border-radius: 5px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+            .info-box p {
+                margin-top: 8px;
+            }
+
+        .warning {
+            color: #b42318;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .gold-text {
+            color: #9b751e;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--navy);
+            color: white;
+            border: 2px solid var(--gold);
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            .submit-btn:hover {
+                background: var(--sky);
+                color: var(--navy);
+            }
+
+            .submit-btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 12px;
+        }
+
+        #successMessage {
+            display: none;
+            background: #e7f7ec;
+            color: #176b36;
+            border: 1px solid #8bc99e;
+            padding: 20px;
+            border-radius: 7px;
+            text-align: center;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        #errorMessage {
+            display: none;
+            background: #fff0f0;
+            color: #a32020;
+            border: 1px solid #e4aaaa;
+            padding: 15px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        small {
+            color: gray;
+            display: block;
+            margin-top: 6px;
+        }
+
+        @media(max-width:600px) {
+            .form-content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="BayandaProgrammingAcademy.html">Home</a>
+        <a href="AcademyPolicy.html">B.P.A. Policy</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="header">
+            <img src="BPABadge.png" class="badge"
+                 alt="Bayanda Programming Academy Badge">
+
+            <h1>Bayanda Programming Academy</h1>
+            <p>ACADEMY OF EXCELLENCE</p>
+        </div>
+
+        <div class="form-content">
+
+            <form id="registrationForm">
+
+                <!-- 1. STUDENT INFORMATION -->
+
+                <div class="section">
+
+                    <h2>1. Student Information</h2>
+
+                    <div class="form-group">
+                        <label for="name">First Name</label>
+                        <input type="text" id="name" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="surname">Surname</label>
+                        <input type="text" id="surname" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact">Contact Number</label>
+                        <input type="tel" id="contact"
+                               placeholder="e.g. 0712345678"
+                               pattern="[0-9 +()\-]{7,20}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required maxlength="254">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Calculated Age</label>
+                        <input type="number" id="age" readonly
+                               placeholder="Automatically calculated">
+                        <small>Your age is calculated from your date of birth.</small>
+                    </div>
+
+                </div>
+
+                <!-- POLICY CONFIRMATION -->
+
+                <div class="section">
+
+                    <h2>Academy Policy Confirmation</h2>
+
+                    <div class="policy-box">
+                        Before proceeding, please ensure that you have read
+                        and understood the Bayanda Programming Academy Policy.
+                    </div>
+
+                    <label>Have you read the Academy Policy?</label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input type="radio" name="policy"
+                                   value="Yes" required> Yes
+                        </label>
+
+                        <label>
+                            <input type="radio" name="policy"
+                                   value="No"> No
+                        </label>
+
+                    </div>
+
+                    <p id="policyWarning" class="warning">
+                        Please read and accept the Academy Policy before proceeding.
+                    </p>
+
+                </div>
+
+                <!-- REMAINING REGISTRATION SECTIONS -->
+
+                <div id="registrationSections" class="hidden">
+
+                    <!-- 2. GUARDIAN INFORMATION -->
+
+                    <div class="section">
+
+                        <h2>2. Next of Kin / Guardian Information</h2>
+
+                        <div class="info-box">
+                            Guardian or next-of-kin information is required for
+                            every applicant, regardless of age.
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kinName">Guardian First Name</label>
+                            <input type="text" id="kinName" required maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kinSurname">Guardian Surname</label>
+                            <input type="text" id="kinSurname" required maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kinContact">Guardian Contact Number</label>
+                            <input type="tel" id="kinContact"
+                                   pattern="[0-9 +()-]{7,20}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kinEmail">Guardian Email Address</label>
+                            <input type="email" id="kinEmail" required maxlength="254">
+                        </div>
+
+                    </div>
+
+                    <!-- 3. INSTITUTION INFORMATION -->
+
+                    <div class="section">
+
+                        <h2>3. School / TVET College Information</h2>
+
+                        <div class="info-box">
+                            This section applies to students registering through
+                            a school or TVET College arrangement.
+                            Private students may leave it blank.
+                        </div>
+
+                        <div class="form-group">
+                            <label for="institution">College / School Name</label>
+                            <input type="text" id="institution">
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="district">District</label>
+
+                            <select id="district">
+
+                                <option value="">Select your district</option>
+                                <option>Amajuba District</option>
+                                <option>eThekwini Metropolitan Municipality</option>
+                                <option>Harry Gwala District</option>
+                                <option>iLembe District</option>
+                                <option>King Cetshwayo District</option>
+                                <option>Ugu District</option>
+                                <option>uMgungundlovu District</option>
+                                <option>uMkhanyakude District</option>
+                                <option>uMzinyathi District</option>
+                                <option>uThukela District</option>
+                                <option>Zululand District</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Institution Physical Address</label>
+                            <input type="text" id="address">
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Do you have a Student Number?</label>
+
+                            <div class="radio-group">
+
+                                <label>
+                                    <input type="radio" name="hasStudentNo"
+                                           value="Yes" required> Yes
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="hasStudentNo"
+                                           value="No"> No
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentNo">Student Number</label>
+
+                            <input type="text" id="studentNo"
+                                   placeholder="Enter your student number"
+                                   disabled>
+
+                            <small>This field is enabled when you select Yes.</small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 4. COURSE SELECTION -->
+
+                    <div class="section">
+
+                        <h2>4. Academy Course Selection</h2>
+
+                        <div class="form-group">
+
+                            <label for="course">Select Your Course</label>
+
+                            <select id="course" required>
+
+                                <option value="">Select a course</option>
+
+                                <option value="Information Technology">
+                                    1. Information Technology
+                                </option>
+
+                                <option value="Coding and Robotics">
+                                    2. Coding and Robotics
+                                </option>
+
+                                <option value="Web Development">
+                                    3. Web Development
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div id="webNote" class="info-box hidden">
+
+                            <strong class="gold-text">Important Course Information</strong>
+
+                            <p>
+                                Web Development is a part-time course independently
+                                provided by Bayanda Programming Academy. It is separate
+                                from the formal TVET College and school curriculum.
+                            </p>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="level">NQF Level</label>
+
+                            <select id="level" required>
+
+                                <option value="">Select your NQF Level</option>
+                                <option value="L2">Level 2 (L2)</option>
+                                <option value="L3">Level 3 (L3)</option>
+                                <option value="L4">Level 4 (L4)</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 5. PRIVATE STUDENT -->
+
+                    <div class="section">
+
+                        <h2>5. Private Student Confirmation</h2>
+
+                        <div class="info-box">
+
+                            <strong class="gold-text">Please read carefully.</strong>
+
+                            <p>
+                                A private student is an individual who registers
+                                independently rather than through a school or TVET
+                                College arrangement.
+                            </p>
+
+                            <p>
+                                Select Yes if you are registering independently.
+                                Select No if your registration is associated with
+                                a school or TVET College.
+                            </p>
+
+                            <p>
+                                If uncertain, contact the Academy before submitting
+                                your application.
+                            </p>
+
+                        </div>
+
+                        <label>Are you registering as a Private Student?</label>
+
+                        <div class="radio-group">
+
+                            <label>
+                                <input type="radio" name="privateStudent"
+                                       value="Yes" required> Yes
+                            </label>
+
+                            <label>
+                                <input type="radio" name="privateStudent"
+                                       value="No"> No
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SUBMISSION -->
+
+                    <div class="section">
+
+                        <div id="errorMessage"></div>
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            SUBMIT APPLICATION
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+            <div id="successMessage">
+
+                <h3>Application Received!</h3>
+
+                <p>
+                    Thank you for applying to Bayanda Programming Academy.
+                </p>
+
+                <p>
+                    Your application has been submitted successfully
+                    and is awaiting administrative review.
+                </p>
+
+                <p>
+                    The Academy will contact you using the contact
+                    information provided.
+                </p>
+
+                <strong>ACADEMY OF EXCELLENCE!</strong>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Bayanda Programming Academy.
+            All Rights Reserved.
+        </div>
+
+    </div>
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+
+        // ======================================
+        // 1. SUPABASE CONFIGURATION
+        // ======================================
+
+        // Replace these two placeholders with your
+        // Supabase Project URL and publishable/anon key.
+
+const SUPABASE_URL = "https://sosmvqwsjepiqmcoephe.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_Z4_iDjjifS9pvz3vnBHNWg_5tNEUsvp";
+
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY
+        );
+
+        // ======================================
+        // 2. ELEMENT REFERENCES
+        // ======================================
+
+        const form = document.getElementById("registrationForm");
+
+        const registrationSections =
+            document.getElementById("registrationSections");
+
+        const policyWarning =
+            document.getElementById("policyWarning");
+
+        const studentNo =
+            document.getElementById("studentNo");
+
+        const dob = document.getElementById("dob");
+
+        const age = document.getElementById("age");
+
+        const course = document.getElementById("course");
+
+        const webNote = document.getElementById("webNote");
+
+        const successMessage =
+            document.getElementById("successMessage");
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+        const submitBtn =
+            document.getElementById("submitBtn");
+
+        // ======================================
+        // 3. POLICY CONTROL
+
+        const policyOptions = document.querySelectorAll(
+            'input[name="policy"]'
+        );
+
+        policyOptions.forEach(option => {
+
+            option.addEventListener("change", function () {
+
+                if (this.value === "Yes") {
+
+                    registrationSections.classList.remove("hidden");
+
+                    policyWarning.style.display = "none";
+
+                } else {
+
+                    registrationSections.classList.add("hidden");
+
+                    policyWarning.style.display = "block";
+
+                }
+
+            });
+
+        });
+        // ======================================
+        // 4. DATE OF BIRTH AND AGE
+        // ======================================
+
+        const dobInput = document.getElementById("dob");
+        const ageInput = document.getElementById("age");
+
+        function calculateStudentAge() {
+
+            if (!dobInput.value) {
+                ageInput.value = "";
+                return;
+            }
+
+            const birthDate = new Date(dobInput.value + "T00:00:00");
+            const today = new Date();
+
+            if (isNaN(birthDate.getTime()) || birthDate > today) {
+                ageInput.value = "";
+                return;
+            }
+
+            let studentAge = today.getFullYear() - birthDate.getFullYear();
+
+            const monthDifference =
+                today.getMonth() - birthDate.getMonth();
+
+            if (
+                monthDifference < 0 ||
+                (monthDifference === 0 &&
+                    today.getDate() < birthDate.getDate())
+            ) {
+                studentAge--;
+            }
+
+            ageInput.value = studentAge;
+        }
+
+        dobInput.addEventListener("input", calculateStudentAge);
+        dobInput.addEventListener("change", calculateStudentAge);
+        // ======================================
+        // 5. STUDENT NUMBER CONTROL
+        // ======================================
+
+        document.querySelectorAll('input[name="hasStudentNo"]')
+            .forEach(option => {
+
+                option.addEventListener("change", function () {
+
+                    if (this.value === "Yes") {
+
+                        studentNo.disabled = false;
+                        studentNo.required = true;
+
+                    } else {
+
+                        studentNo.disabled = true;
+                        studentNo.required = false;
+                        studentNo.value = "";
+
+                    }
+
+                });
+
+            });
+
+        // ======================================
+        // 6. COURSE INFORMATION
+        // ======================================
+
+        course.addEventListener("change", function () {
+
+            if (this.value === "Web Development") {
+
+                webNote.classList.remove("hidden");
+
+            } else {
+
+                webNote.classList.add("hidden");
+
+            }
+
+        });
+
+        // ======================================
+        // 7. PRIVATE STUDENT CONTROL
+        // ======================================
+
+        const institution = document.getElementById("institution");
+        const district = document.getElementById("district");
+        const address = document.getElementById("address");
+
+        function updateInstitutionFields() {
+
+            const selected = document.querySelector(
+                'input[name="privateStudent"]:checked'
+            );
+
+            const isPrivate = selected && selected.value === "Yes";
+
+            [institution, district, address].forEach(field => {
+
+                field.required = !isPrivate;
+                field.disabled = isPrivate;
+
+                if (isPrivate) {
+                    field.value = "";
+                }
+
+            });
+
+        }
+
+        document.querySelectorAll('input[name="privateStudent"]')
+            .forEach(option => {
+
+                option.addEventListener("change", updateInstitutionFields);
+
+            });
+
+        // ======================================
+        // 8. ERROR MESSAGE
+        // ======================================
+
+        function showError(message) {
+
+            errorMessage.textContent = message;
+
+            errorMessage.style.display = "block";
+
+            errorMessage.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+        // ======================================
+        // 9. FORM SUBMISSION TO SUPABASE
+        // ======================================
+
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            errorMessage.style.display = "none";
+
+            if (!form.checkValidity()) {
+
+                form.reportValidity();
+                return;
+
+            }
+
+            const policy = document.querySelector(
+                'input[name="policy"]:checked'
+            );
+
+            if (!policy || policy.value !== "Yes") {
+
+                showError("You must accept the Academy Policy.");
+
+                return;
+
+            }
+
+            if (!SUPABASE_URL.startsWith("https://") ||
+                SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY") {
+
+                showError(
+                    "Supabase has not been configured yet. Please contact the Academy."
+                );
+
+                return;
+
+            }
+
+            const hasStudentNumber = document.querySelector(
+                'input[name="hasStudentNo"]:checked'
+            );
+
+            const privateStudent = document.querySelector(
+                'input[name="privateStudent"]:checked'
+            );
+
+            if (!hasStudentNumber || !privateStudent) {
+
+                showError("Please complete all required selections.");
+
+                return;
+
+            }
+
+            const calculatedAge = document.getElementById("age").value;
+
+            if (calculatedAge === "") {
+
+                showError("Please provide a valid date of birth.");
+
+                return;
+
+            }
+
+            const application = {
+
+                student_name:
+                    document.getElementById("name").value.trim(),
+
+                student_surname:
+                    document.getElementById("surname").value.trim(),
+
+                student_contact:
+                    document.getElementById("contact").value.trim(),
+
+                student_email:
+                    document.getElementById("email").value.trim(),
+
+                date_of_birth: dob.value,
+
+                guardian_name:
+                    document.getElementById("kinName").value.trim(),
+
+                guardian_surname:
+                    document.getElementById("kinSurname").value.trim(),
+
+                guardian_contact:
+                    document.getElementById("kinContact").value.trim(),
+
+                guardian_email:
+                    document.getElementById("kinEmail").value.trim(),
+
+                institution:
+                    privateStudent.value === "Yes" ? null :
+                        institution.value.trim(),
+
+                district:
+                    privateStudent.value === "Yes" ? null :
+                        district.value,
+
+                institution_address:
+                    privateStudent.value === "Yes" ? null :
+                        address.value.trim(),
+
+                has_student_number:
+                    hasStudentNumber.value === "Yes",
+
+                student_number:
+                    hasStudentNumber.value === "Yes" ?
+                        studentNo.value.trim() : null,
+
+                course: course.value,
+
+                nqf_level:
+                    document.getElementById("level").value,
+
+                private_student:
+                    privateStudent.value === "Yes",
+
+                policy_accepted: true
+
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "SUBMITTING APPLICATION...";
+
+            try {
+
+                const { error } = await supabaseClient
+                    .from("registration_applications")
+                    .insert([application])
+                    
+
+                if (error) {
+                    throw error;
+                }
+
+                form.style.display = "none";
+
+                successMessage.style.display = "block";
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            } catch (error) {
+
+                console.error("Registration error:", error);
+
+                showError(
+                    "Your application could not be submitted. " +
+                    "Please try again later or contact the Academy."
+                );
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "SUBMIT APPLICATION";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

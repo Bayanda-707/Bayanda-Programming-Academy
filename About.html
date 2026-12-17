@@ -1,0 +1,848 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>About Us - Bayanda Programming Academy</title>
+
+    <style>
+     :root {
+         --navy: #071a36;
+         --blue: #1689d9;
+         --sky: #8bd0ff;
+         --white: #ffffff;
+         --light: #f3f8fd;
+         --gold: #d9ad52; 
+         --text: #34445a;
+     }
+     *{
+         margin: 0;
+         padding: 0;
+         box-sizing: border-box;
+         scroll-behavior: smooth;
+     }
+     body{ 
+         position: relative;
+         font-family: Arial,sans-serif;
+         background: var(--white);
+         color: var(--text);
+         line-height: 1.7;
+
+     }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 450px;
+            height: 450px;
+            background-image: url("AcademyBadge.jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+
+            opacity: 0.07;
+            transform: translate(-50%,-50%);
+
+            z-index:0;
+            pointer-events: none;
+
+        }
+        body> * {
+            position: relative;
+            z-index: 1;
+        }
+     /* navigation */
+
+     header {
+         background: var(--navy);
+         padding: 15px 7%;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         flex-wrap: wrap;
+         gap: 15px;
+
+     }
+     .brand{
+         color: var(--white);
+         font-size: 20px;
+         font-weight: bold;
+
+     }
+     .brand span{
+         color: var(--sky);
+     }
+     nav{
+         display: flex;
+         gap: 22px;
+         flex-wrap: wrap;
+     }
+     nav a{ 
+         color: var(--white);
+         text-decoration: none;
+         font-size: 14px;
+         transition: 0.3s;
+     }
+     nav a:hover,
+     nav a.active{
+         color: var(--sky);
+     }
+
+     /* hero section */
+     .hero{ 
+         background: linear-gradient(135deg,#071a36,#103d70,#071a36);
+         color: var(--white);
+         text-align: center; 
+         padding: 100px 20px;
+     }
+     .hero .tagline{
+         color: var(--gold);
+         font-weight: bold;
+         letter-spacing: 3px;
+         font-size: 13px;
+         margin-bottom:15px
+     }
+     .hero h1{
+         font-size: clamp(32px, 5vw, 55px);
+         margin-bottom: 15px;
+     }
+     .hero p{
+         max-width: 750px;
+         margin: auto;
+         font-size:17px;
+         color: #e1f2ff;
+     }
+     .hero-line{
+         width: 75px;
+         height: 4px;
+         background: var(--gold);
+         margin: 25px auto;
+         border-radius: 5px;
+     }
+
+     /* General sections*/
+     section {
+         padding: 75px 8%;
+     }
+     .section-heading {
+         text-align: center;
+         margin-bottom: 45px;
+     }
+     .section-heading small{
+         color: var(--blue);
+         text-transform: uppercase;
+         letter-spacing: 2px;
+         font-weight: bold;
+     }
+     .section-heading h2{
+         color: var(--navy);
+         font-size: 32px;
+         margin-top: 8px;
+     }
+     .section-heading p{
+         max-width: 700px;
+         margin: 10px auto;
+     }
+
+     /* Our Story */
+     .story-intro {
+         background: var(--light);
+         text-align: center;
+         position: relative;
+         isolation: isolate;
+         overflow: hidden;
+     }
+     .story-intro::before{
+         content: "";
+         position: absolute;
+         inset:0;
+
+         background-image: url("BPA.png");
+
+         background-repeat: no-repeat;
+         background-position: center;
+         background-size: 380px;
+
+         opacity: 0.07;
+         z-index: -1;
+         pointer-events: none;
+     }
+     .story-intro .content{
+         max-width: 850px;
+         margin: auto;
+     }
+        .story-intro p {
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+        .highlight{
+            color: var(--blue);
+            font-weight: bold;
+        }
+        /* Story timeline*/
+
+        .journey {
+            background: var(--white);
+        }
+        .timeline{
+            max-width:850px;
+            margin:auto;
+            position: relative;
+        }
+        .timeline::before{
+            content: "";
+            position: absolute;
+            left:18px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--sky);
+        }
+        .chapter{
+            position:relative;
+            padding: 0 0 45px 60px;
+        }
+        .chapter::before{
+            content: "";
+            position: absolute;
+            left:9px;
+            top:5px;
+            width:19px;
+            height:19px;
+            background: var(--blue);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--blue);
+        }
+        .chapter-number{
+            color:var(--gold);
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+        .chapter h3{
+            color:var(--navy);
+            font-size: 23px;
+            margin: 7px 0 12px;
+        }
+        .chapter p{
+            margin-bottom: 12px;
+        }
+
+        /* vision and mission*/
+        .purpose{
+            background: var(--navy);
+            color: var(--white);
+        }
+        .purpose .section-heading h2{
+            color: var(--white);
+        }
+        .purpose.section-heading p{
+            color: #d6e8f8;
+        }
+        .purpose-grid{
+            display:grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .purpose-card{
+            padding: 35px;
+            border: 1px solid #315477;
+            border-radius:12px;
+            background: #10294a;
+
+        }
+        .purpose-card .symbol{
+            color: var(--gold);
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+        .purpose-card h3{
+            color: var(--sky);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* Core Values */
+        .values{
+            background: var(--light);
+
+        }
+        .values.grid{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        value-card{
+            background: var(--white);
+            padding: 28px 22px;
+            text-align: center;
+            border-radius: 12px;
+            border-bottom: 4px solid var(--blue);
+            box-shadow: 0 5px 18px rgba(7, 26, 54, 0.06);
+            transition: 0.3s;
+        }
+        .value-card:hover{
+            transform: translate(-6px);
+        }
+        .value-card .symbol{
+            font-size: 30px;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+        .value-card h3{
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        /* Closing message*/
+        .closing {
+            text-align: center;
+            background: var(--white);
+        }
+        .closing-content {
+            max-width: 800px;
+            margin: auto;
+        }
+        .closing blockquote{
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+        .closing .signature{
+            color: var(--blue);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+       /* Call to Action*/
+       .cta{
+           background: linear-gradient(120deg, #103d70, #1689d9);
+           color: var(--white);
+           text-align: center;
+           padding: 65px 20px;
+       }
+       .cta h2{
+           font-size: 30px;
+           margin-bottom: 12px;
+       }
+       .cta p{
+           margin-bottom:25px;
+       }
+       .cta a{
+           display: inline-block;
+           background: var(--white);
+           color: var(--navy);
+           padding: 13px 30px;
+           text-decoration: none;
+           font-weight: bold;
+           border-radius: 5px;
+           transition: 0.3s;
+       }
+       .cta a :hover{
+           background: var(--gold);
+       }
+
+       /* footer */
+       footer{
+           background: var(--navy);
+           color: #d6e8f8;
+           text-align: center;
+           padding: 15px 15px;
+           font-size: 13px; 
+
+       }
+       footer strong{
+           color: var(--sky);
+       }
+
+       /* responsive design */
+
+       @media (max-width: 768px){
+           header{
+               justify-content: center;
+               text-align: center;
+           }
+           nav{
+               justify-content:center;
+               gap: 14px;
+           }
+           .hero{
+               padding: 75px 20px;
+           }
+           section{
+               padding: 55px 6%;
+           }
+           .purpose-grid{
+               grid-template-columns: 1fr;
+           }
+           .values-grid{
+               grid-template-columns: repeat(2,1fr);
+           }
+           .closing blockquote{
+               font-size: 21px;
+           }
+
+           .contact-section{
+               background: #071a35;
+               color: white;
+               padding:35px 20px 20px;
+               text-align: center;
+               border-top: 3px solid #38a5e8;
+           }
+           .contact-container{
+               max-width: 850px;
+               margin: auto;
+           }
+           .contact-section h2{
+               color: #58b9f5;
+               font-size: 25px;
+               margin-bottom: 8px;
+           }
+           .contact-subtitle {
+               font-size: 14px;
+               color: #58b9f5;
+               font-size: 25px;
+               margin-bottom:8px;
+           }
+           .contact-subtitle{
+               font-size: 14px;
+               color: #d5e3f2;
+               margin-bottom: 25px;
+           }
+           .contact-details p{
+               font-size: 14px;
+               margin: 13px 0;
+           }
+           .contact-details a{
+               color: #58b9f5;
+               text-decoration: none;
+               transition: 0.3s;
+           }
+           .contact-details a:hover{
+               color:white;
+               text-decoration: underline;
+           }
+           .contact-footer{
+               border-top: 1px solid #29415e;
+               margin-top:25px;
+               padding-top: 15px;
+           }
+           .contact-footer p{
+               font-weight:bold;
+               margin-bottom: 4px;
+           }
+           .contact-footer small{
+               color: #58b9f5;
+               letter-spacing: 1px;
+           }
+       }
+       @media(max-width:480px){
+           .values-grid{
+               grid-template-columns: 1fr;
+           }
+           nav a{
+               font-size: 13px;
+           }
+           .chapter h3{
+               font-size: 20px;
+           }
+           .section-heading h2{
+               font-size: 27px;
+           }
+       }
+
+      
+    </style>
+</head>
+<body>
+
+        <header>
+    <div class="brand">
+        BAYANDA 
+        <span> PROGRAMMING ACADEMY</span>
+    </div>
+
+    <nav>
+        <a href="BayandaProgrammingAcademy.html">Home</a>
+        <a href="AcademyPolicy.html">B.P.A. Policy</a>
+    </nav>
+            </header>
+
+    <div class="hero">
+        <div class="tagline">ACADEMY OF EXCELLENCE</div>
+        <h1> Our Story.Our Purpose.Our Vision</h1>
+
+        <div class="hero-line"></div>
+
+        <p>
+            Every meaningful journey begins somewhere. 
+            Ours began with a passion for programming, a willingness to help other, and a vision to make a difference through education.
+        </p>
+        </div>
+
+    <section class="story-intro">
+        <div class="section-heading">
+            <small>Who We Are</small>
+
+            <h2>The Story Behind the Academy</h2>
+            </div>
+
+        <div class="content">
+            <p> Bayanda Academy is a vision that grew from a passion for Information Technology, education, and helping others discover their potential.</p>
+            <p>What started as a simple willingness to assist fellow students gradually developed into something greater: an opportunity to create a learning environment where
+            knowledge is shared, skills are developed, and academic growth is encouraged.</p>
+
+            <p>
+                This is not simply a story about programming. It is a story about people, perseverance, purpose, and the impact that one person's willingness to help can make.
+            </p>
+        
+            <p class="highlight"> Small beginnings. Meaningful impact. A vision worth pursuing.</p>
+            </div>
+    </section>
+
+    <section class="journey">
+        <div class="section-heading">
+            <small> Our Journey</small>
+
+            <h2> How it all Began</h2>
+
+        <p>
+            A journey of learning, helping, growing, and eventually building something meaningful.
+        </p>
+            </div>
+
+        <div class="timeline">
+            <div class="chapter">
+
+                <div class="chapter-number">
+                    CHAPTER 01 [2024]
+                    </div>
+                <h3>
+                    Where it all Began
+                </h3>
+                <p>
+                    The vision began in 2024 during my college years, when I was undertaking Information Technology and Computer Science (NCV Level 2)
+                </p>
+                <p>
+                    At the time, I had developed a solid foundation in programming Concepts that seemed relatively straightforward to me were proving 
+                    challenging for some of my fellow students.
+                    </p>
+                <p>
+                    Watching others stuggle made me realise that knowlegde becomes more meaningful when it is shared. I found myself wanting to lend a helping hand,
+                    particularly in subjects such as 
+                    Electronics, Mathematics, and Introduction to System Development(ISD).
+                </p>
+                <p>
+                    What began as helping fellow students was the first expressioon of a vision that would eventually become an academy
+                </p>
+                </div>
+
+            <div class="chapter">
+                <div class="chapter-number">
+                    CHAPTER 02 [THE UNIVERSITY YEARS]
+                    </div>
+                <h3>
+                    Beyond the Classroom
+                </h3>
+                <p>
+                    As I progressed into university, the desire to help others continued to grow.
+                </p>
+
+                <p>
+                    Saturday study groups became an important part of this journey. 
+                    Learning together created opportunities for students to discuss challenging concepts, support one another, and strengthen their understanding.
+                </p>
+                <p>
+                    It reinforced something I had begun to understand in college: sometimes, all someone needs is the right guidance, encouragement, and an opportunity to learn differently.
+                </p>
+                </div>
+            <div class="chapter">
+                <div class="chapter-number">
+                CHAPTER 03 [THE BEGINNING OF SOMETHING GREATER]
+
+                </div>
+                  <h3> The Birth of an academy </h3>
+                <p>
+                    Eventually, the idea of helping students developed into the establishment of Bayanda Programming Academy.
+                </p>
+
+                <p>
+                   It was not necessarily an easy decision. There were academic responsibilities, personal challenges, and the pressure that came with
+                    attempting to build something while still pursing one's own education.
+                </p>
+
+                <p>
+                    Nevertheless, the vision remained.
+                </p>
+                <p> 
+                    The academy began with four students. Although the beginning was small, their academic progress and personal growth gave the initiative a deeper meaning.
+                </p>
+
+                <p>
+                    Those beginnings reminded me that the impact should not always be measured by numbers. Sometimes, making a difference in the lives of a few
+                    individuals is enough to demonstrate the value of a vision.
+                    </p>
+
+                </div>
+            <Div class="chapter">
+
+            <div class="chapter-number">
+            CHAPTER 04 [FAITH AND PURPOSE]
+            </Div>
+
+              <h3> A vision Rooted in Faith </h3>
+              <p>
+               Throughout this journey, one thing has remained important: my faith.
+               </p>
+
+               <p>
+               Building something meaningful requires more than ambition. It requires patience, perseverance, humanity, and the willingness to
+               trust God through uncertain moments.
+                 </p>
+
+               <p>
+               I recognise that this vision is bigger than my own abilities. It is something I believe God has placed in my heart, and I want to 
+               pursue it with responsibility, purpose, and gratitude.
+                 </p>
+
+                <p>
+                <strong>
+                This vision is not mine alone. 
+                God planted it in me, and now I want to live it.
+                </strong>
+                  </p>
+             </div>
+
+            <div class="chapter">
+               <div class="chapter-number">
+                CHAPTER 05 [THE FUTURE]
+                </div>
+               <h3>
+                Looking Ahead
+                </h3>
+ 
+               <p>
+                Bayanda Programing Academy is still a growing vision.
+                </p>
+
+                <p>
+                The intention is to create meaningful learning opportunities, empower students with practical knowledge, and encourage a deeper 
+                appreciation of Information Technology and Programming.
+                </p>
+
+                <p>
+                The journey continues, and while there is still much to accomplish, the foundation remains the same: education, excellence, and the willingness to make a difference.
+                </p>
+
+            </div>
+
+            </div>
+      
+        </section>
+
+    <section class="purpose">
+        <div class="section-heading">
+            <small> Our Direction</small>
+
+            <h2> Vision & Mission</h2>
+
+            <p>
+                What guides us and what we aspire to achieve.
+                </p>
+         </div>
+      <div class="purpose-grid">
+          <div class="purpose-card">
+              <div class="symbol">*</div>
+
+              <h3> Our Vision</h3>
+
+              <p>
+                  To become a recognised centre of learning and excellence that empowers students with the knowledge, skills and confidence needed to participate meaningfully in the digital world.
+              </p>            
+
+              </div>
+          <div class="purpose-card">
+              <div class="symbol">*</div>
+              <h3>Our Mission</h3>
+
+              <p>
+                  To provide accessible supportive, and meaningful learning opportunities in Information Technology and programming, encouraging academic development, practical understanding, and lifelong learning.
+              </p>
+
+              </div>
+          </div>
+        </section>
+
+    <section class="values">
+        <div class="section-heading">
+            <small> What We Stand For</small>
+
+            <h2>
+                Our Core Values
+            </h2>
+            <p>
+                The principle that shape our learning environment and guide our decisions.
+            </p>
+
+            </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+
+                <div class="symbol">*</div>
+
+                <h3> Excellence</h3>
+
+                <p>
+                    Striving for quality, continuous improvement, and the best possible outcome in everything we do. 
+                    </p>
+                </div>
+            <div class="value-card">
+                <div class="symbol">~</div>
+
+                <h3>Integrity</h3>
+                    <p>
+                        Acting with honesty responsibility, transparency, and respect.
+                    </p>
+
+                    </div>
+            <div class="value-card">
+                <div class="symbol">*</div>
+
+                <h3>Empowerment</h3>
+             <p>
+                 Equipping students with knowledge and confidence to reach their potential.
+             </p>
+                </div>
+
+            <div class="value-card">
+                <div class="symbol">~</div>
+                <h3>Perseverence</h3>
+
+                <p>Encouraging resilience, patience, and the courage to try again.</p>
+                </div>
+            <div class="value-card">
+                <div class="symbol">*</div>
+
+                <h3> Collaboration</h3>
+
+                <p>
+                    Promoting shared knowledge teamwork, and learning together.
+                    </p>
+                </div>
+            <div class="value-card">
+                <div class="symbol">~</div>
+
+                <h3>Purpose</h3>
+                <p>
+                    Making a meaningful contribution through education and service.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    <section class="closing">
+        <div class="closing-content">
+            <div class="section-heading">
+                <small>Our Belief</small>
+
+                <h2>More Than Just an Academy</h2>
+
+            </div>
+
+            <p>We believe that education should open doors, inspire confidence, and create opprotunities for growth.</p>
+
+            <blockquote>"Empowering minds. Building digital futures."</blockquote>
+            <p>
+                Every student has potential.
+                Every lesson creates an opportunity.
+                Every small beginning can lead to something extraordinary.
+            </p>
+            <br>
+            <div class="signature">
+                BAYANDA PROGRAMMING ACADEMY
+                <br>
+                ACADEMY OF EXCELLENCE
+                </div>
+            </div>
+        </section>
+
+    <div class="cta">
+        <h2>
+            Be Part of the Journey
+        </h2>
+
+        <p>
+            Learn, grow, and discover what you are capable of.
+        </p>
+
+        <a href="BayandaProgrammingAcademy.html">Explore Our Courses</a>
+
+        </div>
+     
+    <section class="contact-section">
+        <div class="contact-container">
+
+            <h2>
+                Stay in Touch
+            </h2>
+                <p class="contact-subtitle"> Have any enquries? We'd love to hear from you!
+            </p>
+
+            <div class="contact-details">
+            <p>
+            <strong>
+                WhatsApp(Secretary):
+            </strong>
+            <a href="https://wa.me/27695297864"> 069 529 7864 </a>
+                </p>
+
+            <p>
+             <strong>Facebook:</strong>
+                <a href="https://www.facebook.com/search/top?q=Bayanda%20Programming%20Academy"> Bayanda Programming Academy </a>
+
+                </p>
+                <p>
+                    <strong>
+                        Instagram:
+                    </strong>
+                    <a href="https://www.instagram.com/bayandaprogrammingacademy"> @bayandaprogrammingacademy </a>
+                </p>
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:bayandaprogrammingacademy@gmail.com"> bayandaprogrammingacademy@gmail.com </a>
+                </p>
+         </div>
+
+        <div class="contact-footer">
+            <p>Bayanda Programming Academy</p>
+            <small>Academy of Excellence</small>
+         </div>
+            </div>
+        </section>
+           
+    <footer>
+        <p>
+            &copy;<span id="year"></span>
+            <strong>Bayanda Programming Academy</strong>.All Rights Reserved.
+        </p>
+
+        <p>
+            Academy of Excellence - Empowering minds. Building digital futures.
+            </p>
+
+        </footer>
+    <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Team | Bayanda Programming Academy</title>
+
+    <style>
+        :root {
+            --navy: #071b3b;
+            --blue: #168ac4;
+            --gold: #d6b65c;
+            --light: #f3f7fb;
+            --text: #263445;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+        }
+
+        .academy-logo {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            letter-spacing: 1px;
+        }
+
+        header .motto {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+                padding: 7px 14px;
+                transition: 0.3s;
+            }
+
+                nav a:hover {
+                    color: var(--gold);
+                    border-bottom: 2px solid var(--gold);
+                }
+
+        /* INTRODUCTION */
+
+        .team-intro {
+            text-align: center;
+            padding: 55px 20px 35px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+            .team-intro h2 {
+                color: var(--navy);
+                font-size: 32px;
+                margin-bottom: 12px;
+            }
+
+            .team-intro .gold-line {
+                width: 75px;
+                height: 4px;
+                background: var(--gold);
+                margin: 0 auto 20px;
+                border-radius: 5px;
+            }
+
+            .team-intro p {
+                font-size: 15px;
+                color: #607086;
+            }
+
+        /* TEAM SECTION */
+
+        .team-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 25px 65px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        /* TEAM CARD */
+
+        .team-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 4px solid var(--gold);
+        }
+
+            .team-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            }
+
+        .photo-area {
+            background: #e8f0f7;
+            height: 235px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+            .photo-area img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .photo-placeholder {
+            text-align: center;
+            color: #708198;
+            font-size: 14px;
+            padding: 15px;
+        }
+
+            .photo-placeholder span {
+                display: block;
+                font-size: 42px;
+                margin-bottom: 8px;
+            }
+
+        .team-info {
+            padding: 22px;
+        }
+
+            .team-info h3 {
+                color: var(--navy);
+                font-size: 19px;
+                margin-bottom: 5px;
+            }
+
+        .position {
+            color: var(--blue);
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .team-info h4 {
+            color: var(--navy);
+            font-size: 14px;
+            margin: 15px 0 7px;
+        }
+
+        .team-info p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .team-info ul {
+            padding-left: 18px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .team-info li {
+            margin-bottom: 6px;
+        }
+
+        /* TEAM MESSAGE */
+
+        .team-message {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+            .team-message h2 {
+                color: var(--gold);
+                margin-bottom: 12px;
+                font-size: 23px;
+            }
+
+            .team-message p {
+                max-width: 750px;
+                margin: auto;
+                font-size: 14px;
+            }
+
+        /* FOOTER */
+
+        footer {
+            background: #041329;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+            footer span {
+                color: var(--gold);
+            }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 19px;
+            }
+
+            .academy-logo {
+                width: 65px;
+                height: 65px;
+            }
+
+            .team-intro {
+                padding-top: 40px;
+            }
+
+                .team-intro h2 {
+                    font-size: 26px;
+                }
+
+            .team-container {
+                padding: 10px 18px 45px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .photo-area {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <img src="BPABadge.png"
+             alt="Bayanda Programming Academy Badge"
+             class="academy-logo">
+
+        <h1>BAYANDA PROGRAMMING ACADEMY</h1>
+
+        <p class="motto">ACADEMY OF EXCELLENCE</p>
+
+        <nav>
+            <a href="BayandaProgrammingAcademy.html">Home</a>
+        </nav>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="team-intro">
+
+        <h2>Meet Our Team</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Behind every successful organisation is a team of
+            dedicated individuals working towards a common vision.
+
+            At Bayanda Programming Academy, our team is committed
+            to supporting students, promoting academic excellence
+            and creating meaningful learning opportunities.
+        </p>
+
+    </section>
+
+
+    <!-- TEAM MEMBERS -->
+
+    <main class="team-container">
+
+        <div class="team-grid">
+
+
+            <!-- FOUNDER -->
+
+            <article class="team-card">
+
+                <div class="photo-area">
+                    <!-- Add the member's photograph here -->
+                    <div class="photo-placeholder">
+                        <span>
+                            <img src="Founder.webp"
+                                 alt="Founder's Profile'"
+                                 class="academy-logo">
+                        </span>
+                        
+                    </div>
+                </div>
+
+                <div class="team-info">
+
+                    <h3>Bayanda Ngcobo</h3>
+
+                    <p class="position">
+                        Founder, Financial Director & Facilitator
+                    </p>
+
+                    <h4>About the Member</h4>
+
+                    <p>
+                        The Founder of Bayanda Programming Academy,
+                        responsible for providing leadership and
+                        guiding the Academy towards its vision.
+                    </p>
+
+                    <h4>Key Responsibilities</h4>
+
+                    <ul>
+                        <li>Provide overall Academy leadership.</li>
+                        <li>Oversee financial planning and management.</li>
+                        <li>Coordinate academic tutoring activities.</li>
+                        <li>Guide the Academy's strategic development.</li>
+                    </ul>
+
+                </div>
+
+            </article>
+
+
+            <!-- MARKET DIRECTOR -->
+
+            <article class="team-card">
+
+                <div class="photo-area">
+                    <div class="photo-placeholder">
+                        <span>
+                            <img src="MarketDirector.jpg"
+                                 alt="M.D. Profile'"
+                                 class="academy-logo">
+                        </span>
+                     
+                    </div>
+                </div>
+
+                <div class="team-info">
+
+                    <h3>Felicia Nyuswa</h3>
+
+                    <p class="position">
+                        Market Director
+                    </p>
+
+                    <h4>About the Member</h4>
+
+                    <p>
+                        Miss Nyuswa is a dedicated Market director. She is responsible for handling marketing ideas, and promoting the Academy as a whole.
+                    
+                    </p>
+
+                    <h4>Key Responsibilities</h4>
+
+                    <ul>
+                        <li>Develop marketing strategies.</li>
+                        <li>Promote Academy programmes and services.</li>
+                        <li>Improve Academy visibility and outreach.</li>
+                        <li>Identify opportunities for growth.</li>
+                    </ul>
+
+                </div>
+
+            </article>
+
+
+            <!-- INFORMATION OFFICER MANAGER -->
+
+            <article class="team-card">
+
+                <div class="photo-area">
+                    <div class="photo-placeholder">
+                        <span>👤</span>
+                        Member Photograph
+                    </div>
+                </div>
+
+                <div class="team-info">
+
+                    <h3>Ryan Barnes</h3>
+
+                    <p class="position">
+                        Information Officer Manager
+                    </p>
+
+                    <h4>About the Member</h4>
+
+                    <p>
+                        
+                       Mr Barnes is our elected I.O Manager. He takes his work seriously and makes sure that every student's information is secured and handled with care.
+                    </p>
+
+                    <h4>Key Responsibilities</h4>
+
+                    <ul>
+                        <li>Coordinate Information Officers.</li>
+                        <li>Monitor administrative responsibilities.</li>
+                        <li>Support internal communication.</li>
+                        <li>Report relevant matters to the Founder.</li>
+                    </ul>
+
+                </div>
+
+            </article>
+
+
+            <!-- SECRETARY / ADMIN -->
+
+            <article class="team-card">
+
+                <div class="photo-area">
+                    <div class="photo-placeholder">
+                        <span>👤</span>
+                        Member Photograph
+                    </div>
+                </div>
+
+                <div class="team-info">
+
+                    <h3>Olwethu Zamabovu Ngubane</h3>
+
+                    <p class="position">
+                        Information Officer deputy – (Secretary/Admin)
+                    </p>
+
+                    <h4>About the Member</h4>
+
+                    <p>
+                        Miss Dlamini is still in High School currently completed her National senior certificate while having a vast experience in handling and capturing data. 
+                        She is a qualified Office Admin top of her class - she works part time in the academy as a deputy Information Officer.
+                    </p>
+
+                    <h4>Key Responsibilities</h4>
+
+                    <ul>
+                        <li>Maintain administrative records.</li>
+                        <li>Assist with Academy documentation.</li>
+                        <li>Record and organise meeting information.</li>
+                        <li>Support official communication.</li>
+                    </ul>
+
+                </div>
+
+            </article>
+
+
+            <!-- ACADEMY SPEAKER -->
+
+            <article class="team-card">
+
+                <div class="photo-area">
+                    <div class="photo-placeholder">
+                        <span>👤</span>
+                        Member Photograph
+                    </div>
+                </div>
+
+                <div class="team-info">
+
+                    <h3>Senamile Thenjiwe Nhlophe</h3>
+
+                    <p class="position">
+                        Information Officer acting deputy – (Academy Speaker) 
+                    </p>
+
+                    <h4>About the Member</h4>
+
+                    <p>
+                        Miss Nhlophe, is the elected Academy speaker and an acting I.O. deputy. She is currently in university (NWU) pursing her bachelor's degree in communication, holding secure her values and trust in God. She serves as an official speaker in meetings, launching, promotions and final agreements within the academy.
+                    </p>
+
+                    <h4>Key Responsibilities</h4>
+
+                    <ul>
+                        <li>Communicate Academy announcements.</li>
+                        <li>Assist with Academy representation.</li>
+                        <li>Support financial information and guidance.</li>
+                        <li>Promote positive Academy relations.</li>
+                    </ul>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- TEAM MESSAGE -->
+
+    <section class="team-message">
+
+        <h2>Working Together Towards Excellence</h2>
+
+        <p>
+            Our team believes in collaboration, accountability,
+            dedication and service. Together, we strive to make
+            Bayanda Programming Academy a supportive environment
+            where students can learn, develop and grow.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Bayanda Programming Academy.
+            <span>Academy of Excellence.</span>
+        </p>
+
+    </footer>
+
+</body>
+</html>

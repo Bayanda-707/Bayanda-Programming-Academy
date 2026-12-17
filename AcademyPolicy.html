@@ -1,0 +1,779 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayanda Programming Academy | Official Policy</title>
+
+    <style>
+        :root {
+            --navy: #071b3b;
+            --blue: #168ac4;
+            --gold: #d6b65c;
+            --light: #f4f7fb;
+            --text: #263445;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+
+        .academy-header {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+        }
+
+        .academy-logo {
+            display: block;
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            margin: 0 auto 10px;
+        }
+
+        .academy-header h1 {
+            font-size: 23px;
+            letter-spacing: 1px;
+        }
+
+        .academy-header p {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* NAVIGATION */
+
+        .main-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+            .main-navigation a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+                padding: 7px 14px;
+                transition: 0.3s;
+            }
+
+                .main-navigation a:hover {
+                    color: var(--gold);
+                    border-bottom: 2px solid var(--gold);
+                }
+
+        /* POLICY TITLE */
+
+        .policy-heading {
+            text-align: center;
+            padding: 35px 15px 20px;
+        }
+
+            .policy-heading h2 {
+                color: var(--navy);
+                font-size: 25px;
+            }
+
+            .policy-heading h3 {
+                color: var(--blue);
+                font-size: 15px;
+                margin-top: 5px;
+            }
+
+            .policy-heading p {
+                font-size: 13px;
+                margin-top: 12px;
+                color: #596779;
+            }
+
+        /* POLICY CONTAINER AND WATERMARK */
+
+        .policy-container {
+            position: relative;
+            isolation: isolate;
+            max-width: 1050px;
+            margin: 20px auto 40px;
+            padding: 35px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+            .policy-container::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: url("badge.png");
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: 300px;
+                opacity: 0.045;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+        .policy-section {
+            margin-bottom: 30px;
+        }
+
+            .policy-section h2 {
+                color: var(--navy);
+                font-size: 19px;
+                border-bottom: 2px solid var(--gold);
+                padding-bottom: 7px;
+                margin-bottom: 15px;
+            }
+
+            .policy-section h3 {
+                color: var(--blue);
+                font-size: 16px;
+                margin: 18px 0 7px;
+            }
+
+            .policy-section p {
+                margin-bottom: 10px;
+            }
+
+            .policy-section ul {
+                margin: 8px 0 12px 25px;
+            }
+
+            .policy-section li {
+                margin-bottom: 6px;
+            }
+
+        .policy-note {
+            background: #eef6fb;
+            border-left: 4px solid var(--blue);
+            padding: 13px;
+            margin: 15px 0;
+        }
+
+        /* PRINT BUTTON */
+
+        .print-area {
+            text-align: center;
+            margin: 25px 0 40px;
+        }
+
+        .print-button {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+            .print-button:hover {
+                background: var(--blue);
+            }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+            footer span {
+                color: var(--gold);
+            }
+
+        /* MOBILE */
+
+        @media screen and (max-width: 700px) {
+            .academy-header h1 {
+                font-size: 19px;
+            }
+
+            .academy-logo {
+                width: 65px;
+                height: 65px;
+            }
+
+            .main-navigation {
+                gap: 15px;
+            }
+
+            .policy-container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .policy-heading h2 {
+                font-size: 21px;
+            }
+        }
+
+        /* PRINT / PDF */
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .main-navigation,
+            .print-area {
+                display: none;
+            }
+
+            .academy-header {
+                background: white;
+                color: var(--navy);
+                border-bottom: 2px solid var(--gold);
+            }
+
+                .academy-header p {
+                    color: var(--navy);
+                }
+
+            .policy-container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                padding: 20px;
+            }
+
+                .policy-container::before {
+                    opacity: 0.035;
+                }
+
+            .policy-section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ACADEMY HEADER -->
+
+    <header class="academy-header">
+
+        <img src="BPABadge.png"
+             alt="Bayanda Programming Academy Badge"
+             class="academy-logo">
+
+        <h1>BAYANDA PROGRAMMING ACADEMY</h1>
+        <p>ACADEMY OF EXCELLENCE</p>
+
+        <nav class="main-navigation">
+            <a href="BayandaProgrammingAcademy.html">Home</a>
+            <a href="Registration.html">Register</a>
+        </nav>
+
+    </header>
+
+
+    <!-- POLICY TITLE -->
+
+    <section class="policy-heading">
+
+        <h2>OFFICIAL ACADEMY POLICY</h2>
+        <h3>Student Rules, Responsibilities and Procedures</h3>
+
+        <p>
+            Policy Coverage: Sections 1–8
+        </p>
+
+    </section>
+
+
+    <!-- POLICY CONTENT -->
+
+    <main class="policy-container">
+
+        <p>
+            This policy establishes the rules, expectations,
+            responsibilities and operational procedures of
+            Bayanda Programming Academy. It applies to all
+            registered students and must be read and accepted
+            before registration.
+        </p>
+
+        <!-- SECTION 1 -->
+
+        <section class="policy-section">
+
+            <h2>SECTION 1: INTRODUCTION AND PURPOSE</h2>
+
+            <h3>1.1 Establishment and Identity</h3>
+            <p>
+                Bayanda Programming Academy is an independent
+                online tutoring platform operating as a
+                Non-Governmental Organisation (NGO). It is not a
+                school, university, college or government
+                educational institution.
+            </p>
+
+            <h3>1.2 Purpose of the Academy</h3>
+            <p>
+                The Academy aims to provide structured academic
+                assistance and online tutoring in Information
+                Technology (IT), Coding and Robotics, and Web
+                Development.
+            </p>
+
+            <h3>1.3 Learning Platforms</h3>
+            <p>
+                The Academy uses Microsoft Teams, WhatsApp,
+                its official website and the Student Support
+                Portal to facilitate communication, lessons
+                and student support.
+            </p>
+
+            <h3>1.4 Application of the Policy</h3>
+            <p>
+                This policy governs student participation,
+                expectations, responsibilities and procedures
+                within the Academy.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 2 -->
+
+        <section class="policy-section">
+
+            <h2>SECTION 2: ADMISSION AND REGISTRATION</h2>
+
+            <h3>2.1 Eligibility</h3>
+            <p>
+                Individuals interested in receiving tutoring
+                and academic assistance may apply to join the
+                Academy, subject to the available courses and
+                admission arrangements.
+            </p>
+
+            <h3>2.2 Registration Requirements</h3>
+            <p>Applicants must provide the following information:</p>
+
+            <ul>
+                <li>Name and surname</li>
+                <li>Contact number</li>
+                <li>Email address</li>
+                <li>Next of kin or guardian details, where applicable</li>
+            </ul>
+
+            <h3>2.3 Policy Acceptance</h3>
+            <p>
+                Applicants must confirm that they have read
+                and accepted the Academy Policy before
+                proceeding with registration.
+            </p>
+
+            <h3>2.4 Application Review and Approval</h3>
+            <p>
+                Registration applications are subject to
+                review and approval by the Academy
+                administration. Approved students may receive
+                access to the Student Dashboard and relevant
+                Academy communication and learning platforms.
+            </p>
+
+            <h3>2.5 Accuracy of Information</h3>
+            <p>
+                Students are responsible for ensuring that
+                the information submitted during registration
+                is accurate and kept up to date.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 3 -->
+
+        <section class="policy-section">
+
+            <h2>SECTION 3: COURSES AND LEARNING ARRANGEMENTS</h2>
+
+            <h3>3.1 Available Courses</h3>
+            <p>
+                The Academy offers tutoring and academic
+                assistance in Information Technology,
+                Coding and Robotics, and Web Development.
+            </p>
+
+            <h3>3.2 Online Learning Requirements</h3>
+            <p>
+                Students are expected to have access to a
+                suitable device, a stable internet connection
+                and any required software or applications
+                necessary to participate in online lessons.
+            </p>
+
+            <h3>3.3 Timetable and Scheduling</h3>
+            <p>
+                Lessons will follow the timetable and
+                scheduling arrangements communicated by
+                the Academy.
+            </p>
+
+            <h3>3.4 Multiple Course Enrolment</h3>
+            <p>
+                Students may enrol in more than one course.
+                Each course will have its own applicable
+                tuition fee.
+            </p>
+
+            <h3>3.5 Flexibility and Attendance</h3>
+            <p>
+                Students are encouraged to attend their
+                scheduled lessons consistently and to
+                communicate with the Academy when they
+                experience difficulties attending.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 4 -->
+
+        <section class="policy-section">
+
+            <h2>SECTION 4: ATTENDANCE, THREE-STRIKE RULE AND PARTICIPATION</h2>
+
+            <h3>4.1 Unexplained Absence and Strikes</h3>
+            <p>
+                An absence without a reasonable explanation
+                or supporting communication may result in a
+                strike being recorded against the student.
+                Students should communicate valid reasons
+                for absence and provide supporting
+                documentation where applicable.
+            </p>
+
+            <h3>4.2 Trial and Final Examination Attendance</h3>
+            <p>
+                Attendance at scheduled trial and final
+                examinations is compulsory. An unexplained
+                absence may result in exclusion from Academy
+                activities for the month and a suspension
+                period of 15 calendar days. Relevant notices
+                may be displayed on the Student Dashboard.
+            </p>
+
+            <h3>4.3 Lesson Preparation</h3>
+            <p>
+                Students are expected to be ready at least
+                15 minutes before the scheduled lesson.
+            </p>
+
+            <h3>4.4 Late Arrival and Non-Participation</h3>
+            <p>
+                A lesson may be closed if a student has not
+                joined or responded within 30 minutes of
+                the scheduled starting time.
+            </p>
+
+            <h3>4.5 Attendance Records and Notifications</h3>
+            <p>
+                The Student Dashboard will display relevant
+                attendance records, strikes and notices.
+                Parents or guardians may be notified where
+                applicable.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 5 -->
+
+        <section class="policy-section">
+
+            <h2>SECTION 5: ACADEMY BENEFITS AND T-SHIRT DISTRIBUTION</h2>
+
+            <h3>5.1 Official Academy T-shirt</h3>
+            <p>
+                Eligible students may receive an official
+                Academy T-shirt between their third and
+                fourth month of participation.
+            </p>
+
+            <h3>5.2 Attendance Requirement</h3>
+            <p>
+                Students must maintain at least 80%
+                attendance to qualify for the Academy
+                T-shirt distribution.
+            </p>
+
+            <h3>5.3 Personalised Name Tag</h3>
+            <p>
+                Students may request an optional personalised
+                name tag at an additional cost of R50.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 6 -->
+
+        <section class="policy-section">
+
+            <h2>SECTION 6: STUDENT CONDUCT, RESPONSIBILITIES AND ACADEMIC INTEGRITY</h2>
+
+            <h3>6.1 Respectful Conduct</h3>
+            <p>
+                Students must treat Academy management,
+                tutors and fellow students with respect
+                and professionalism.
+            </p>
+
+            <h3>6.2 Online Classroom Behaviour</h3>
+            <p>
+                Students are expected to behave appropriately
+                during online lessons and avoid disruptive,
+                offensive or disrespectful conduct.
+            </p>
+
+            <h3>6.3 Academic Responsibilities</h3>
+            <p>
+                Students are responsible for participating
+                in lessons, completing assigned activities
+                and making a reasonable effort to improve
+                their academic performance.
+            </p>
+
+            <h3>6.4 Academic Integrity and Originality</h3>
+            <p>
+                Students must submit their own work.
+                Plagiarism, dishonest academic practices
+                and presenting another person's work as
+                one's own are not permitted.
+            </p>
+
+            <h3>6.5 Academy Materials and Branding</h3>
+            <p>
+                Academy materials, resources and branding
+                must not be misused, reproduced or
+                distributed without appropriate permission.
+            </p>
+
+            <h3>6.6 Recording of Lessons</h3>
+            <p>
+                Students may not record lessons or share
+                recordings without prior permission from
+                the Academy.
+            </p>
+
+            <h3>6.7 Serious Misconduct</h3>
+            <p>
+                Serious misconduct may be referred for a
+                separate disciplinary review by the
+                Academy administration.
+            </p>
+
+            <h3>6.8 Complaints and Reporting</h3>
+            <p>
+                Students may submit complaints through
+                the Student Dashboard, either anonymously
+                or with their identity disclosed.
+                Complaints will be handled with discretion,
+                and retaliation against individuals who
+                raise genuine concerns is not permitted.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 7 -->
+
+        <section class="policy-section">
+
+            <h2>SECTION 7: TUITION FEES AND FINANCIAL ARRANGEMENTS</h2>
+
+            <h3>7.1 Monthly Tuition Fees</h3>
+
+            <p><strong>IT and Coding & Robotics:</strong></p>
+            <ul>
+                <li>1 hour: R100</li>
+                <li>1 hour 45 minutes: R120</li>
+            </ul>
+
+            <p><strong>Web Development:</strong></p>
+            <ul>
+                <li>1 hour: R150</li>
+                <li>1 hour 45 minutes: R200</li>
+            </ul>
+
+            <p><strong>Private One-on-One Tutoring:</strong></p>
+            <ul>
+                <li>2 hours: R250</li>
+            </ul>
+
+            <p>
+                Students enrolled in multiple courses are
+                responsible for the applicable fee for
+                each course.
+            </p>
+
+            <h3>7.2 Orientation Week</h3>
+            <p>
+                Students are encouraged to attend orientation
+                week, during which relevant course arrangements,
+                schedules and participation expectations
+                will be communicated.
+            </p>
+
+            <h3>7.3 Payment Arrangements</h3>
+            <p>
+                Monthly tuition fees are due on or before
+                the 25th of each month. Students should
+                include the following information when
+                making payments:
+            </p>
+
+            <ul>
+                <li>Student name</li>
+                <li>Course name</li>
+                <li>NQF level, where applicable</li>
+                <li>Relevant payment month</li>
+            </ul>
+
+            <p>
+                Payments must be made using the official
+                banking details communicated by the Academy.
+            </p>
+
+            <h3>7.4 Financial Difficulties</h3>
+            <p>
+                Students experiencing financial difficulties
+                are encouraged to communicate with the
+                Academy administration to discuss possible
+                payment arrangements.
+            </p>
+
+            <h3>7.5 Refunds</h3>
+            <p>
+                Tuition fees are generally non-refundable,
+                subject to applicable South African consumer
+                protection laws and any legal rights
+                available to the student.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 8 -->
+
+        <section class="policy-section">
+
+            <h2>SECTION 8: PRIVACY AND STUDENT INFORMATION</h2>
+
+            <h3>8.1 Collection of Student Information</h3>
+            <p>
+                The Academy may collect personal information,
+                course enrolment details, attendance records
+                and academic participation information.
+            </p>
+
+            <h3>8.2 Purpose of Information Collection</h3>
+            <p>
+                Information is collected for registration,
+                administration, communication, attendance
+                monitoring, student support and the
+                management of Academy activities.
+            </p>
+
+            <h3>8.3 Confidentiality and Protection</h3>
+            <p>
+                The Academy will take reasonable steps to
+                protect student information and maintain
+                confidentiality. Information relating to
+                students under the age of 18 will be handled
+                with appropriate parental or guardian
+                involvement and in accordance with
+                applicable law.
+            </p>
+
+            <h3>8.4 Accuracy of Student Information</h3>
+            <p>
+                Students, or their parents or guardians
+                where applicable, are responsible for
+                ensuring that submitted information is
+                accurate and updated when necessary.
+            </p>
+
+            <h3>8.5 Student Dashboard and Records</h3>
+            <p>
+                Students may access relevant information
+                through their Student Dashboard, including
+                applicable attendance and academic records.
+            </p>
+
+            <h3>8.6 Sharing of Information</h3>
+            <p>
+                Student information will be treated as
+                confidential and will only be shared where
+                permission or another lawful basis exists,
+                or where disclosure is required by law.
+            </p>
+
+            <h3>8.7 Withdrawal from the Academy</h3>
+            <p>
+                Students wishing to withdraw must notify
+                the Academy administration. A five-calendar-day
+                reconsideration period will apply. Once this
+                period has passed, the withdrawal will be
+                treated as final.
+            </p>
+
+            <p>
+                Following final withdrawal, the student's
+                account may be deactivated, active dashboard
+                and course access removed, and active records
+                removed subject to any applicable legal
+                record-retention requirements.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- PRINT BUTTON -->
+
+    <div class="print-area">
+        <button class="print-button" onclick="window.print()">
+            Print / Save Policy as PDF
+        </button>
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            &copy; 2026 Bayanda Programming Academy.
+            <span>Academy of Excellence.</span>
+        </p>
+    </footer>
+
+</body>
+</html>

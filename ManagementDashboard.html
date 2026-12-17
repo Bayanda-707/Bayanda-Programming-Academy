@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Management Dashboard | Bayanda Programming Academy</title>
+
+    <style>
+        :root {
+            --navy: #071b3b;
+            --blue: #168ac4;
+            --gold: #d6b65c;
+            --light: #f3f7fb;
+            --text: #263445;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand h1 {
+                font-size: 18px;
+            }
+
+            .brand p {
+                color: var(--gold);
+                font-size: 11px;
+                margin-top: 5px;
+                letter-spacing: 2px;
+            }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .role-badge {
+            background: rgba(214,182,92,0.15);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* LAYOUT */
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 92px);
+        }
+
+        .sidebar {
+            width: 245px;
+            background: var(--navy);
+            padding: 25px 15px;
+            flex-shrink: 0;
+        }
+
+            .sidebar h3 {
+                color: var(--gold);
+                font-size: 12px;
+                margin: 10px 12px 18px;
+                letter-spacing: 1px;
+            }
+
+            .sidebar a {
+                display: block;
+                color: white;
+                text-decoration: none;
+                padding: 13px 12px;
+                border-radius: 6px;
+                margin-bottom: 5px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+
+                .sidebar a:hover,
+                .sidebar a.active {
+                    background: var(--blue);
+                }
+
+        /* MAIN CONTENT */
+
+        main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+            .welcome h2 {
+                color: var(--navy);
+                font-size: 25px;
+                margin-bottom: 8px;
+            }
+
+            .welcome p {
+                color: #718096;
+                font-size: 14px;
+            }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--blue);
+        }
+
+            .stat-card h3 {
+                color: #718096;
+                font-size: 13px;
+                margin-bottom: 13px;
+            }
+
+            .stat-card strong {
+                color: var(--navy);
+                font-size: 28px;
+            }
+
+        /* SECTIONS */
+
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+            .content-card h3 {
+                color: var(--navy);
+                margin-bottom: 12px;
+            }
+
+            .content-card p {
+                color: #718096;
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+        .section {
+            display: none;
+        }
+
+            .section.active {
+                display: block;
+            }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 17px;
+            font-size: 12px;
+        }
+
+            footer span {
+                color: var(--gold);
+            }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            main {
+                padding: 20px 15px;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <img src="BPABadge.png" alt="Academy Badge">
+            <div>
+                <h1>BAYANDA PROGRAMMING ACADEMY</h1>
+                <p>ACADEMY OF EXCELLENCE</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <span class="role-badge" id="memberRole">Loading role...</span>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>MANAGEMENT MENU</h3>
+
+            <a class="active" onclick="showSection('overview', this)">Dashboard Overview</a>
+            <a onclick="showSection('applications', this)">Student Applications</a>
+            <a onclick="showSection('students', this)">Student Management</a>
+            <a onclick="showSection('attendance', this)">Attendance</a>
+            <a onclick="showSection('complaints', this)">Complaints</a>
+            <a onclick="showSection('documents', this)">Documents & Timetables</a>
+            <a onclick="showSection('notifications', this)">Notifications</a>
+            <a onclick="showSection('team', this)">Management Team</a>
+            <a onclick="logout()">Sign Out</a>
+        </aside>
+
+        <main>
+
+            <section id="overview" class="section active">
+
+                <div class="welcome">
+                    <h2>Welcome to the Management Dashboard</h2>
+                    <p>Bayanda Programming Academy administration workspace.</p>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <strong id="totalStudents">—</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending Applications</h3>
+                        <strong id="pendingApplications">—</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Attendance Records</h3>
+                        <strong id="attendanceRecords">—</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Complaints</h3>
+                        <strong id="complaintCount">—</strong>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+                    <h3>Academy Administration</h3>
+                    <p>
+                        Manage student applications, student records,
+                        attendance, Academy communications and
+                        management responsibilities from this portal.
+                    </p>
+                </div>
+
+            </section>
+
+            <section id="applications" class="section">
+                <div class="content-card">
+                    <h3>Student Applications</h3>
+                    <p>Review, approve or reject student applications.</p>
+                    <div id="applicationList"></div>
+                </div>
+            </section>
+
+            <section id="students" class="section">
+                <div class="content-card">
+                    <h3>Student Management</h3>
+                    <p>Manage registered student information and profiles.</p>
+                </div>
+            </section>
+
+            <section id="attendance" class="section">
+                <div class="content-card">
+                    <h3>Attendance Management</h3>
+                    <p>Manage attendance records and student participation.</p>
+                </div>
+            </section>
+
+            <section id="complaints" class="section">
+                <div class="content-card">
+                    <h3>Student Complaints</h3>
+                    <p>Review and manage student concerns confidentially.</p>
+                </div>
+            </section>
+
+            <section id="documents" class="section">
+                <div class="content-card">
+                    <h3>Documents & Timetables</h3>
+                    <p>Manage learning materials, documents and class timetables.</p>
+                </div>
+            </section>
+
+            <section id="notifications" class="section">
+                <div class="content-card">
+                    <h3>Academy Notifications</h3>
+                    <p>Publish important announcements to students and staff.</p>
+                </div>
+            </section>
+
+            <section id="team" class="section">
+                <div class="content-card">
+                    <h3>Management Team</h3>
+                    <p>Manage authorised management accounts and responsibilities.</p>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Bayanda Programming Academy.
+        <span>Academy of Excellence.</span>
+    </footer>
+
+    <script>
+        function showSection(sectionId, element) {
+
+            document.querySelectorAll(".section").forEach(section => {
+                section.classList.remove("active");
+            });
+
+            document.getElementById(sectionId).classList.add("active");
+
+            document.querySelectorAll(".sidebar a").forEach(link => {
+                link.classList.remove("active");
+            });
+
+            element.classList.add("active");
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+const SUPABASE_URL = "https://sosmvqwsjepiqmcoephe.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_Z4_iDjjifS9pvz3vnBHNWg_5tNEUsvp";
+
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+    </script>
+
+    <script>
+        async function verifyManagementAccess() {
+
+            // Check whether a user is logged in
+            const { data: sessionData, error: sessionError } =
+                await supabaseClient.auth.getSession();
+
+            if (sessionError || !sessionData.session) {
+                window.location.replace("Admin.html");
+                return;
+            }
+
+            const user = sessionData.session.user;
+
+            // Verify the user's management role
+            const { data: roleData, error: roleError } =
+                await supabaseClient
+                    .from("management_roles")
+                    .select("role")
+                    .eq("user_id", user.id)
+                    .maybeSingle();
+
+            if (roleError) {
+                console.error("ROLE QUERY ERROR:", roleError);
+                alert("Could not retrieve your management role. Check the Console.");
+                return;
+            }
+
+            if (!roleData) {
+                console.error("No management role found for:", user.id);
+                alert("No management role record was found.");
+                return;
+            }
+
+            // Display the verified role
+            const roleNames = {
+                founder: "Founder",
+                information_officer_manager: "Information Officer Manager",
+                deputy_information_officer: "Deputy Information Officer",
+                academy_speaker: "Academy Speaker",
+                marketing_director: "Marketing Director"
+            };
+
+            document.getElementById("memberRole").textContent =
+                roleNames[roleData.role] || roleData.role;
+        }
+
+        // Run the verification when the page loads
+        verifyManagementAccess();
+    </script>
+
+</body>
+</html>

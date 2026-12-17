@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b3a">
+  <title>Student Portal | Bayanda Programming Academy</title>
+  <style>
+    :root {
+      --navy:#071b3a; --navy2:#102b52; --blue:#2469ad; --gold:#d6ad45;
+      --ink:#182235; --muted:#68758a; --paper:#f4f7fb; --white:#fff;
+      --line:#e4eaf2; --green:#198754; --red:#c43d4b;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); }
+    button, input, textarea, select { font:inherit; }
+    .topbar {
+      min-height:76px; background:var(--navy); color:white; display:flex;
+      align-items:center; justify-content:space-between; padding:12px 24px;
+      border-bottom:3px solid var(--gold); gap:16px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand-mark {
+      width:48px; height:48px; border:2px solid var(--gold); border-radius:13px;
+      display:grid; place-items:center; color:var(--gold); font-weight:800;
+      letter-spacing:-2px; flex:none;
+    }
+    .brand h1 { font-size:15px; margin:0; letter-spacing:.5px; }
+    .brand p { margin:4px 0 0; color:#d8e2f1; font-size:11px; }
+    .top-actions { display:flex; align-items:center; gap:12px; }
+    .home-link { color:white; text-decoration:none; font-size:13px; }
+    .logout {
+      border:1px solid #9eb2ce; background:transparent; color:white;
+      padding:9px 13px; border-radius:8px; cursor:pointer;
+    }
+    .layout { display:grid; grid-template-columns:245px minmax(0,1fr); min-height:calc(100vh - 79px); }
+    aside { background:var(--white); border-right:1px solid var(--line); padding:22px 14px; }
+    .student-mini { padding:10px 12px 20px; border-bottom:1px solid var(--line); margin-bottom:15px; }
+    .avatar { width:43px; height:43px; border-radius:50%; background:#e7effa; color:var(--navy); display:grid; place-items:center; font-weight:800; margin-bottom:10px; }
+    .student-mini strong { display:block; font-size:14px; }
+    .student-mini span { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
+    .nav-label { color:#8792a3; font-size:10px; font-weight:800; letter-spacing:1.2px; padding:10px 12px; }
+    .nav-btn {
+      width:100%; display:flex; align-items:center; gap:11px; text-align:left;
+      border:0; background:transparent; color:#435169; padding:12px;
+      border-radius:9px; cursor:pointer; margin:2px 0; font-size:13px;
+    }
+    .nav-btn:hover { background:#f0f4fa; }
+    .nav-btn.active { background:#eaf1fb; color:var(--navy); font-weight:700; }
+    .nav-icon { width:20px; text-align:center; font-size:16px; }
+    main { padding:28px; min-width:0; max-width:1400px; width:100%; margin:auto; }
+    .welcome { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:24px; }
+    h2 { margin:0; color:var(--navy); font-size:25px; }
+    .sub { margin:7px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }
+    .date-chip { background:white; border:1px solid var(--line); border-radius:9px; padding:10px 13px; color:var(--muted); font-size:12px; white-space:nowrap; }
+    .notice {
+      background:#fff8e8; border:1px solid #f0dfb6; color:#75591c; padding:12px 14px;
+      border-radius:10px; font-size:12px; line-height:1.5; margin-bottom:20px;
+    }
+    .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+    .card { background:white; border:1px solid var(--line); border-radius:13px; padding:18px; box-shadow:0 3px 12px #102b5208; }
+    .stat-label { color:var(--muted); font-size:12px; }
+    .stat-value { color:var(--navy); font-size:27px; font-weight:800; margin-top:8px; }
+    .stat-note { color:var(--muted); font-size:11px; margin-top:5px; }
+    .panel { background:white; border:1px solid var(--line); border-radius:13px; padding:20px; margin-bottom:17px; }
+    .panel h3 { margin:0 0 14px; color:var(--navy); font-size:16px; }
+    .panel p { color:var(--muted); font-size:13px; line-height:1.6; }
+    .section { display:none; }
+    .section.active { display:block; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .rowline { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); font-size:13px; }
+    .rowline:last-child { border-bottom:0; }
+    .muted { color:var(--muted); }
+    .pill { display:inline-block; border-radius:30px; padding:5px 9px; font-size:11px; background:#edf3fb; color:#234c7b; }
+    .progress { height:9px; background:#e9eef5; border-radius:20px; overflow:hidden; margin:12px 0 6px; }
+    .progress > span { display:block; height:100%; background:var(--blue); border-radius:20px; }
+    .btn { border:0; border-radius:8px; background:var(--navy); color:white; padding:10px 14px; cursor:pointer; font-size:12px; }
+    .btn.secondary { background:#edf2f8; color:var(--navy); }
+    .btn:focus, .nav-btn:focus, input:focus, textarea:focus, select:focus { outline:2px solid #75a8e6; outline-offset:2px; }
+    label { display:block; font-size:12px; font-weight:700; color:#34435a; margin:13px 0 6px; }
+    input, textarea, select { width:100%; border:1px solid #d8e0eb; border-radius:8px; padding:11px; background:white; color:var(--ink); }
+    textarea { min-height:120px; resize:vertical; }
+    .form-note { font-size:11px; color:var(--muted); line-height:1.5; }
+    .empty { border:1px dashed #cbd5e2; border-radius:10px; padding:22px; color:var(--muted); text-align:center; font-size:13px; }
+    .footer { text-align:center; color:#8792a3; font-size:11px; padding:12px; }
+    @media (max-width:900px) {
+      .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .layout { grid-template-columns:205px minmax(0,1fr); }
+      main { padding:20px; }
+    }
+    @media (max-width:650px) {
+      .topbar { padding:11px 14px; }
+      .brand h1 { font-size:12px; }
+      .brand-mark { width:40px; height:40px; }
+      .home-link { display:none; }
+      .layout { display:block; }
+      aside { border-right:0; border-bottom:1px solid var(--line); padding:9px; overflow-x:auto; }
+      .student-mini, .nav-label { display:none; }
+      aside nav { display:flex; min-width:max-content; gap:4px; }
+      .nav-btn { width:auto; padding:10px; margin:0; }
+      .nav-btn span:last-child { white-space:nowrap; }
+      main { padding:17px 13px; }
+      .welcome { display:block; }
+      .date-chip { display:inline-block; margin-top:13px; }
+      .cards { gap:9px; }
+      .card { padding:13px; }
+      .stat-value { font-size:23px; }
+      .grid-2 { grid-template-columns:1fr; }
+      h2 { font-size:22px; }
+    }
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .brand-mark{
+        width:55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .academy-logo{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    .brand-text{
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+    }
+    .brand-text strong{
+        font-size: 16px;
+        font-weight: 700;
+    }
+    .brand-text small{
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: #c5a34a;
+
+    } 
+  </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class=" brand">
+            <div class="brand-mark">
+                <img src="BPABadge.png" alt="Bayanda Programming Academy Badge" class="academy-logo">
+            </div>
+            <div class="brand-text">
+                <strong> Bayanda Programming Academy</strong>
+                <small>Academy of Excellence</small>
+            </div>
+        </div>
+        <div class="top-actions">
+            <a class="home-link" href="BayandaProgrammingAcademy.html">Home</a>
+            <button class="logout" type="button" id="logoutButton">Log out</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside>
+            <div class="student-mini">
+                <div class="avatar" id="avatarInitials">ST</div>
+                <strong id="sidebarName">Student Name</strong>
+                <span id="sidebarCourse">Enrolled student</span>
+            </div>
+            <div class="nav-label">STUDENT MENU</div>
+            <nav aria-label="Student portal navigation">
+                <button class="nav-btn active" data-section="overview"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+                <button class="nav-btn" data-section="profile"><span class="nav-icon">♙</span><span>My Profile</span></button>
+                <button class="nav-btn" data-section="attendance"><span class="nav-icon">▦</span><span>Attendance</span></button>
+                <button class="nav-btn" data-section="support"><span class="nav-icon">▤</span><span>Student Support</span></button>
+                <button class="nav-btn" data-section="notifications"><span class="nav-icon">♧</span><span>Notifications</span></button>
+                <button class="nav-btn" data-section="complaints"><span class="nav-icon">✉</span><span>Student Complaints</span></button>
+            </nav>
+        </aside>
+
+        <main>
+            <section class="section active" id="overview">
+                <div class="welcome">
+                    <div><h2>Welcome, <span id="welcomeName">Student</span>.</h2><p class="sub">Your learning space at Bayanda Programming Academy.</p></div>
+                    <div class="date-chip" id="todayDate"></div>
+                </div>
+                <div class="notice"><strong>Academy notice:</strong> Please check your notifications and timetable regularly for updates from the Academy.</div>
+                <div class="cards">
+                    <div class="card"><div class="stat-label">Lessons scheduled</div><div class="stat-value" id="scheduledCount">0</div><div class="stat-note">For the selected attendance period</div></div>
+                    <div class="card"><div class="stat-label">Lessons attended</div><div class="stat-value" id="attendedCount">0</div><div class="stat-note">Recorded as attended</div></div>
+                    <div class="card"><div class="stat-label">Lessons missed</div><div class="stat-value" id="missedCount">0</div><div class="stat-note">Recorded as missed</div></div>
+                    <div class="card"><div class="stat-label">Attendance percentage</div><div class="stat-value" id="attendancePercent">—</div><div class="stat-note">Based on recorded lessons</div></div>
+                </div>
+                <div class="grid-2">
+                    <div class="panel"><h3>My course</h3><div class="rowline"><span class="muted">Course</span><strong id="courseName">To be confirmed</strong></div><div class="rowline"><span class="muted">Level</span><strong id="courseLevel">To be confirmed</strong></div><div class="rowline"><span class="muted">Account status</span><span class="pill" id="accountStatus">Active student</span></div></div>
+                    <div class="panel"><h3>Latest notifications</h3><div id="latestNotifications" class="empty">No announcements have been published yet.</div></div>
+                </div>
+            </section>
+
+            <section class="section" id="profile">
+                <div class="welcome"><div><h2>My Profile</h2><p class="sub">Your registered Academy information.</p></div></div>
+                <div class="panel">
+                    <h3>Student information</h3>
+                    <div class="rowline"><span class="muted">Full name</span><strong id="profileName">Not connected</strong></div>
+                    <div class="rowline"><span class="muted">Registered email</span><strong id="profileEmail">Not connected</strong></div>
+                    <div class="rowline"><span class="muted">Course</span><strong id="profileCourse">Not connected</strong></div>
+                    <div class="rowline"><span class="muted">NQF level</span><strong id="profileLevel">Not connected</strong></div>
+                    <p class="form-note">For a correction to your personal information, contact the Academy through its approved communication channel. Do not share your password.</p>
+                </div>
+            </section>
+
+            <section class="section" id="attendance">
+                <div class="welcome"><div><h2>Attendance</h2><p class="sub">Review your recorded lesson participation.</p></div></div>
+                <div class="panel">
+                    <h3>Attendance summary</h3>
+                    <div class="cards">
+                        <div><div class="stat-label">Scheduled</div><div class="stat-value" id="aScheduled">0</div></div>
+                        <div><div class="stat-label">Attended</div><div class="stat-value" id="aAttended">0</div></div>
+                        <div><div class="stat-label">Missed</div><div class="stat-value" id="aMissed">0</div></div>
+                        <div><div class="stat-label">Percentage</div><div class="stat-value" id="aPercent">—</div></div>
+                    </div>
+                    <div class="progress"><span id="attendanceBar" style="width:0%"></span></div>
+                    <p class="form-note">Attendance is calculated from lesson records entered by authorised Academy personnel. If a record appears incorrect, contact the Academy.</p>
+                </div>
+                <div class="panel"><h3>Lesson records</h3><div id="attendanceRecords" class="empty">Your attendance records will appear here once connected to the Academy database.</div></div>
+            </section>
+
+            <section class="section" id="support">
+                <div class="welcome"><div><h2>Student Support</h2><p class="sub">Learning resources and important student information.</p></div></div>
+                <div class="grid-2">
+                    <div class="panel"><h3>Documents</h3><p>Access documents shared with your enrolled course.</p><div id="documentsList" class="empty">No documents have been uploaded for your account yet.</div></div>
+                    <div class="panel"><h3>Timetables</h3><p>Check your lesson timetable and any schedule changes.</p><div id="timetableList" class="empty">Your timetable will appear here once published by the Academy.</div></div>
+                </div>
+            </section>
+
+            <section class="section" id="notifications">
+                <div class="welcome"><div><h2>Notifications</h2><p class="sub">Announcements and updates from the Academy.</p></div></div>
+                <div class="panel"><h3>Academy announcements</h3><div id="allNotifications" class="empty">You have no notifications at this time.</div></div>
+            </section>
+
+            <section class="section" id="complaints">
+                <div class="welcome"><div><h2>Student Complaints</h2><p class="sub">Raise a concern respectfully and confidentially.</p></div></div>
+                <div class="panel">
+                    <h3>Submit a complaint</h3>
+                    <div class="notice">Please do not include passwords or unnecessary sensitive personal information. Complaints should be handled only by authorised Academy personnel.</div>
+                    <form id="complaintForm">
+                        <label for="complaintType">Complaint category</label>
+                        <select id="complaintType" required>
+                            <option value="">Select a category</option>
+                            <option>Teaching and learning</option>
+                            <option>Attendance or timetable</option>
+                            <option>Student conduct</option>
+                            <option>Communication</option>
+                            <option>Fees or payment administration</option>
+                            <option>Other</option>
+                        </select>
+                        <label for="identityChoice">How would you like to submit?</label>
+                        <select id="identityChoice" required>
+                            <option value="identified">Identified complaint</option>
+                            <option value="anonymous">Anonymous complaint</option>
+                        </select>
+                        <div id="identityFields">
+                            <label for="complainantName">Your name (for identified complaints)</label>
+                            <input id="complainantName" autocomplete="name" placeholder="Your full name">
+                            <label for="complainantEmail">Your registered email</label>
+                            <input id="complainantEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                        </div>
+                        <label for="complaintMessage">Describe your concern</label>
+                        <textarea id="complaintMessage" required maxlength="5000" placeholder="Explain what happened, when it happened, and what assistance you are requesting."></textarea>
+                        <p class="form-note">This form is an interface only. It will not transmit or store your complaint until the Academy connects it to a secure backend and publishes its complaint-handling process.</p>
+                        <button class="btn" type="submit">Prepare complaint</button>
+                        <p id="complaintFeedback" class="form-note" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+
+            <div class="footer">© <span id="year"></span> Bayanda Programming Academy · Academy of Excellence</div>
+        </main>
+    </div>
+
+    <script>
+        /*
+          BACKEND CONNECTION REQUIRED BEFORE REAL STUDENT USE.
+
+          This page is the dashboard interface. It deliberately contains no
+          shared passwords, hard-coded student accounts, or local storage of
+          private student records.
+
+          After Supabase is configured:
+          1. Load the Supabase client in this page.
+          2. Require a valid authenticated session before showing this page.
+          3. Read the signed-in student's profile using auth.uid().
+          4. Enforce Row Level Security (RLS) on every student-owned table.
+          5. Allow management access only through authorised roles and policies.
+          6. Store complaint submissions securely; do not rely on this demo form.
+        */
+
+        // Demo values make the layout previewable. Replace with authenticated
+        // Supabase data; do not use these sample values as real student records.
+        const student = {
+            fullName: "Student Name",
+            email: "student@example.com",
+            course: "Enrolled course",
+            level: "NQF level",
+            status: "Awaiting live account connection"
+        };
+
+        // Replace with attendance rows fetched securely for the signed-in student.
+        const attendance = [];
+
+        function initials(name) {
+            return name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0].toUpperCase()).join("") || "ST";
+        }
+        function renderStudent() {
+            document.getElementById("welcomeName").textContent = student.fullName.split(" ")[0] || "Student";
+            document.getElementById("sidebarName").textContent = student.fullName;
+            document.getElementById("sidebarCourse").textContent = student.course;
+            document.getElementById("avatarInitials").textContent = initials(student.fullName);
+            document.getElementById("courseName").textContent = student.course;
+            document.getElementById("courseLevel").textContent = student.level;
+            document.getElementById("accountStatus").textContent = student.status;
+            document.getElementById("profileName").textContent = student.fullName;
+            document.getElementById("profileEmail").textContent = student.email;
+            document.getElementById("profileCourse").textContent = student.course;
+            document.getElementById("profileLevel").textContent = student.level;
+        }
+        function renderAttendance() {
+            const scheduled = attendance.length;
+            const attended = attendance.filter(row => row.status === "attended").length;
+            const missed = attendance.filter(row => row.status === "missed").length;
+            const percentage = scheduled ? Math.round((attended / scheduled) * 100) : null;
+            document.getElementById("scheduledCount").textContent = scheduled;
+            document.getElementById("attendedCount").textContent = attended;
+            document.getElementById("missedCount").textContent = missed;
+            document.getElementById("attendancePercent").textContent = percentage === null ? "—" : percentage + "%";
+            document.getElementById("aScheduled").textContent = scheduled;
+            document.getElementById("aAttended").textContent = attended;
+            document.getElementById("aMissed").textContent = missed;
+            document.getElementById("aPercent").textContent = percentage === null ? "—" : percentage + "%";
+            document.getElementById("attendanceBar").style.width = (percentage || 0) + "%";
+            const records = document.getElementById("attendanceRecords");
+            if (!scheduled) return;
+            records.className = "";
+            records.replaceChildren();
+            attendance.forEach(row => {
+                const item = document.createElement("div");
+                item.className = "rowline";
+                const date = document.createElement("span");
+                date.textContent = row.date + " · " + row.lesson;
+                const status = document.createElement("strong");
+                status.textContent = row.status;
+                item.append(date, status);
+                records.append(item);
+            });
+        }
+
+        document.querySelectorAll(".nav-btn").forEach(button => {
+            button.addEventListener("click", () => {
+                document.querySelectorAll(".nav-btn").forEach(item => item.classList.remove("active"));
+                document.querySelectorAll(".section").forEach(item => item.classList.remove("active"));
+                button.classList.add("active");
+                document.getElementById(button.dataset.section).classList.add("active");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        });
+
+        document.getElementById("identityChoice").addEventListener("change", event => {
+            const anonymous = event.target.value === "anonymous";
+            document.getElementById("identityFields").hidden = anonymous;
+            document.getElementById("complainantName").required = !anonymous;
+            document.getElementById("complainantEmail").required = !anonymous;
+        });
+
+        document.getElementById("complaintForm").addEventListener("submit", event => {
+            event.preventDefault();
+            document.getElementById("complaintFeedback").textContent =
+                "The form layout is working, but no complaint has been sent. Connect the secure Academy backend before accepting submissions.";
+        });
+
+        document.getElementById("logoutButton").addEventListener("click", () => {
+            
+            alert("Live sign-out will be enabled when Supabase authentication is connected.");
+        });
+
+        document.getElementById("todayDate").textContent =
+            new Intl.DateTimeFormat("en-ZA", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+        document.getElementById("year").textContent = new Date().getFullYear();
+        renderStudent();
+        renderAttendance();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+const SUPABASE_URL = "https://sosmvqwsjepiqmcoephe.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_Z4_iDjjifS9pvz3vnBHNWg_5tNEUsvp";
+
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        async function testSupabaseConnection() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from("connection_test")
+                    .select("*")
+                    .limit(1);
+
+                if (error) {
+                    console.error("Connection test:", error.message);
+                    return;
+                }
+
+                console.log("Supabase connection successful!", data);
+
+            } catch (err) {
+                console.error("Connection failed:", err.message);
+            }
+        }
+
+        testSupabaseConnection();
+    </script>
+</body>
+</html>
