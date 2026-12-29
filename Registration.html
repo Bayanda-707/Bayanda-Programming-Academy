@@ -628,8 +628,7 @@
         // 1. SUPABASE CONFIGURATION
         // ======================================
 
-        // Replace these two placeholders with your
-        // Supabase Project URL and publishable/anon key.
+        
 
 const SUPABASE_URL = "https://sosmvqwsjepiqmcoephe.supabase.co";
 
@@ -987,20 +986,24 @@ const SUPABASE_ANON_KEY = "sb_publishable_Z4_iDjjifS9pvz3vnBHNWg_5tNEUsvp";
 
             } catch (error) {
 
-                console.error("Registration error:", error);
+    console.error("Registration error:", error);
 
-                showError(
-                    "Your application could not be submitted. " +
-                    "Please try again later or contact the Academy."
-                );
+    const errorDetails = [
+        error.message,
+        error.code ? "Code: " + error.code : "",
+        error.details ? "Details: " + error.details : "",
+        error.hint ? "Hint: " + error.hint : ""
+    ].filter(Boolean).join(" | ");
 
-                submitBtn.disabled = false;
-                submitBtn.textContent = "SUBMIT APPLICATION";
+    showError(
+        "Registration failed: " +
+        (errorDetails || "Unknown error. Check your connection.")
+    );
 
-            }
+    submitBtn.disabled = false;
+    submitBtn.textContent = "SUBMIT APPLICATION";
 
-        });
-
+}
     </script>
 
 </body>
