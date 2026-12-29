@@ -634,9 +634,21 @@ const SUPABASE_URL = "https://sosmvqwsjepiqmcoephe.supabase.co";
 
 const SUPABASE_ANON_KEY = "sb_publishable_Z4_iDjjifS9pvz3vnBHNWg_5tNEUsvp";
 
-        const supabaseClient = window.supabase.createClient(
-            SUPABASE_URL,
-            SUPABASE_ANON_KEY
+        let supabaseClient = null;
+
+try {
+    if (!window.supabase || !window.supabase.createClient) {
+        throw new Error("Supabase library could not load.");
+    }
+
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+} catch (error) {
+    console.error("Supabase initialisation failed:", error);
+}
         );
 
         // ======================================
@@ -852,16 +864,31 @@ const SUPABASE_ANON_KEY = "sb_publishable_Z4_iDjjifS9pvz3vnBHNWg_5tNEUsvp";
                 return;
 
             }
+const policyOptions = document.querySelectorAll(
+    'input[name="policy"]'
+);
 
-            const policy = document.querySelector(
-                'input[name="policy"]:checked'
-            );
+policyOptions.forEach(option => {
 
-            if (!policy || policy.value !== "Yes") {
+    option.addEventListener("change", function () {
 
-                showError("You must accept the Academy Policy.");
+        if (this.value === "Yes") {
 
-                return;
+            registrationSections.classList.remove("hidden");
+
+            policyWarning.style.display = "none";
+
+        } else {
+
+            registrationSections.classList.add("hidden");
+
+            policyWarning.style.display = "block";
+
+        }
+
+    });
+
+});
 
             }
 
